@@ -1,0 +1,63 @@
+{
+  "name": "viva-launcher",
+  "version": "1.0.0",
+  "description": "Launcher Officiel VivaRP",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "author": "By_Lowix",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest"
+  },
+  "dependencies": {
+    "electron-log": "^5.4.3",
+    "electron-updater": "^6.8.3",
+    "minecraft-launcher-core": "latest",
+    "msmc": "latest"
+  },
+  "build": {
+    "appId": "com.vivarp.launcher",
+    "productName": "VivaRP",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "TON_NOM_GITHUB",
+        "repo": "NOM_DU_REPO_GITHUB"
+      }
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "logo.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "VivaRP",
+      "createDesktopShortcut": true,
+      "installerIcon": "logo.ico",
+      "uninstallerIcon": "logo.ico",
+      "uninstallDisplayName": "Désinstaller VivaRP"
+    },
+    "files": [
+      "**/*",
+      "logo.png",
+      "logo.ico",
+      "background.png",
+      "intro.mp4",
+      "mods/*"
+    ]
+  }
+}

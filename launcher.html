@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            margin: 0; background: #000 url('./background.png') no-repeat center center fixed;
+            background-size: cover; height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: white; overflow: hidden;
+        }
+        .main-panel {
+            background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(35px); -webkit-backdrop-filter: blur(35px);
+            padding: 50px; border-radius: 60px; border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center; width: 380px; box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+        }
+        .logo-mini { width: 150px; height: 150px; border-radius: 40px; margin-bottom: 25px; object-fit: cover; }
+        .play-button {
+            background: white; color: black; padding: 20px 0; border-radius: 50px;
+            font-size: 1.3em; font-weight: 800; border: none; cursor: pointer;
+            width: 100%; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s;
+        }
+        .play-button:hover { transform: scale(1.03); background: #f0f0f0; }
+        .btn-group { display: none; flex-direction: column; gap: 12px; margin-top: 20px; }
+        .sec-btn {
+            background: rgba(255,255,255,0.08); color: white; padding: 12px;
+            border-radius: 50px; border: 1px solid rgba(255,255,255,0.15);
+            cursor: pointer; transition: 0.2s; font-size: 0.95em; width: 100%;
+        }
+        .sec-btn:hover { background: rgba(255,255,255,0.15); }
+        .exit-app-btn {
+            position: fixed; bottom: 40px; right: 50px; background: none; border: none;
+            color: #000; text-shadow: 0px 0px 8px rgba(255, 255, 255, 0.8);
+            cursor: pointer; font-size: 1.2em; font-weight: 900; letter-spacing: 3px;
+            transition: 0.3s; text-transform: uppercase; z-index: 9999;
+        }
+        .exit-app-btn:hover { color: #ff0000; transform: scale(1.1); }
+        #progress-wrap { width: 100%; height: 6px; background: rgba(255,255,255,0.1); margin-top: 25px; border-radius: 10px; display: none; overflow: hidden; }
+        #bar { width: 0%; height: 100%; background: #fff; transition: 0.3s; }
+        #status { margin-top: 15px; font-size: 0.75em; opacity: 0.6; letter-spacing: 1.5px; text-transform: uppercase; }
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); align-items: center; justify-content: center;
+            z-index: 100; backdrop-filter: blur(12px);
+        }
+        .modal-content { background: #181818; padding: 40px; border-radius: 45px; width: 330px; border: 1px solid rgba(255,255,255,0.1); text-align: center; }
+        .credit-list { text-align: left; margin: 20px 0; font-size: 0.95em; line-height: 1.6; max-height: 280px; overflow-y: auto; padding-right: 10px; }
+        .role { opacity: 0.4; font-size: 0.75em; text-transform: uppercase; display: block; margin-top: 15px; font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="main-panel">
+        <img src="./logo.png" class="logo-mini">
+        <button class="play-button" id="loginBtn" onclick="login()">Se Connecter</button>
+        <div id="finalMenu" class="btn-group">
+            <button class="play-button" onclick="play()">Jouer</button>
+            <button class="sec-btn" onclick="openModal('options-modal')">Options</button>
+            <button class="sec-btn" onclick="openModal('credits-modal')">Crédits</button>
+        </div>
+        <div id="progress-wrap"><div id="bar"></div></div>
+        <p id="status">VIVARP • SÉCURISÉ</p>
+    </div>
+
+    <button class="exit-app-btn" onclick="exitLauncher()">Quitter</button>
+
+    <div id="options-modal" class="modal">
+        <div class="modal-content">
+            <h2>PARAMÈTRES</h2>
+            <select id="ramSelect" style="width:100%; padding:14px; border-radius:15px; background:#252525; color:white; border:1px solid #444; margin-bottom:25px;">
+                <option value="2G">2 Go</option>
+                <option value="4G" selected>4 Go</option>
+                <option value="6G">6 Go</option>
+                <option value="8G">8 Go</option>
+            </select>
+            <button class="play-button" onclick="closeModal('options-modal')">Valider</button>
+        </div>
+    </div>
+
+    <div id="credits-modal" class="modal">
+        <div class="modal-content">
+            <h2>CRÉDITS</h2>
+            <div class="credit-list">
+                <span class="role">🎧 FONDATEUR GESTION 🎧</span>
+                <strong class="credit-name" style="display: block;">By_Lowix</strong>
+
+                <span class="role">🚧 FONDATEUR BUILD 🚧</span>
+                <strong class="credit-name" style="display: block;">GabinusPinus</strong>
+
+                <span class="role">🧩 DÉVELOPPEMENT DU LAUNCHER</span>
+                <strong class="credit-name" style="display: block;">By_Lowix</strong>
+
+                <span class="role">🎵 COMPOSITEUR ET ARTISTE 🎵</span>
+                <strong class="credit-name" style="display: block;">By_Lowix</strong>
+
+                <span class="role">⚙️ BUILDERS ET ARCHITECTES</span>
+                <strong class="credit-name" style="display: block;">GabinusPinus</strong>
+                <strong class="credit-name" style="display: block;">jojolanoixdecoco</strong>
+                <strong class="credit-name" style="display: block;">nono</strong>
+                <strong class="credit-name" style="display: block;">ミクシー (mixy8)</strong>
+
+                <span class="role">⚖️ STAFF</span>
+                <strong class="credit-name" style="display: block;">L'ensemble de la Modération</strong>
+
+                <span class="role">🌟 PARTENAIRE 🌟</span>
+                <strong class="credit-name" style="display: block;">Titi</strong>
+
+                <p style="margin-top: 30px; font-size: 0.8em; opacity: 0.7; font-style: italic;">
+                    Un spécial remerciement à toutes les personnes nommées ici même.
+                </p>
+            </div>
+            <button class="sec-btn" onclick="closeModal('credits-modal')">Retour</button>
+        </div>
+    </div>
+
+    <script>
+        const { ipcRenderer } = require('electron');
+        let selectedRam = "4G";
+
+        function login() { ipcRenderer.send('login-microsoft'); }
+
+        ipcRenderer.on('login-success', (event, name) => {
+            document.getElementById('loginBtn').style.display = "none";
+            document.getElementById('finalMenu').style.display = "flex";
+            document.getElementById('status').innerText = "Bienvenue, " + name;
+        });
+
+        function play() {
+            document.getElementById('finalMenu').style.display = "none";
+            document.getElementById('progress-wrap').style.display = "block";
+            ipcRenderer.send('start-game', selectedRam);
+        }
+
+        ipcRenderer.on('launch-progress', (event, data) => {
+            const p = Math.round((data.task / data.total) * 100);
+            document.getElementById('bar').style.width = p + "%";
+            document.getElementById('status').innerText = "Téléchargement : " + p + "%";
+        });
+
+        function openModal(id) { document.getElementById(id).style.display = "flex"; }
+        function closeModal(id) { 
+            if(id === 'options-modal') selectedRam = document.getElementById('ramSelect').value;
+            document.getElementById(id).style.display = "none"; 
+        }
+        function exitLauncher() { ipcRenderer.send('exit-app'); }
+    </script>
+</body>
+</html>

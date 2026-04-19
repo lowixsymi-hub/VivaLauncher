@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: sans-serif; display: flex; align-items: center; justify-content: center; }
+        #bg-layer { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000 url('./background.png') no-repeat center center fixed; background-size: cover; z-index: 1; display: none; }
+        #intro-video { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 9999; display: none; background: black; }
+        #container { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; }
+        .loader { width: 45px; height: 45px; border: 3px solid rgba(255,255,255,0.1); border-top: 3px solid #fff; border-radius: 50%; animation: spin 1s linear infinite; display: none; }
+        #logo-img { width: 250px; height: 250px; object-fit: cover; border-radius: 60px; opacity: 0; transform: translateY(-40px); transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1); display: none; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .zoom-out { animation: zoomOut 1.2s forwards ease-in-out; }
+        @keyframes zoomOut { 100% { transform: scale(4); opacity: 0; filter: blur(20px); } }
+    </style>
+</head>
+<body>
+    <video id="intro-video" src="./intro.mp4" muted></video>
+    <div id="bg-layer"></div>
+    <div id="container">
+        <div id="loader" class="loader"></div>
+        <img id="logo-img" src="./logo.png">
+    </div>
+    <script>
+        const video = document.getElementById('intro-video');
+        const bgLayer = document.getElementById('bg-layer');
+        const loader = document.getElementById('loader');
+        const logo = document.getElementById('logo-img');
+
+        function startLogoAnimation() {
+            video.style.display = 'none';
+            bgLayer.style.display = 'block';
+            loader.style.display = 'block';
+            setTimeout(() => {
+                loader.style.display = 'none';
+                logo.style.display = 'block';
+                setTimeout(() => { logo.style.opacity = '1'; logo.style.transform = 'translateY(0)'; }, 50);
+                setTimeout(() => {
+                    document.getElementById('container').classList.add('zoom-out');
+                    setTimeout(() => { window.location.href = "launcher.html"; }, 1100);
+                }, 3000);
+            }, 1000);
+        }
+
+        window.onload = () => {
+            const isFirstLaunch = !localStorage.getItem('viva_first_launch');
+            if (isFirstLaunch) {
+                video.play().then(() => {
+                    video.style.display = 'block';
+                    localStorage.setItem('viva_first_launch', 'true');
+                    video.onended = () => { startLogoAnimation(); };
+                }).catch(() => { startLogoAnimation(); });
+            } else {
+                startLogoAnimation();
+            }
+        };
+    </script>
+</body>
+</html>
